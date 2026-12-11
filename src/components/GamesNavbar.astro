@@ -1,0 +1,413 @@
+---
+import wordmark from '../images/CREOS-logo-text.svg?url';
+import crest from '../images/CREOS-logo-warm.svg?url';
+
+interface Props {
+  lang?: string;
+  showLangSwitch?: boolean;
+}
+
+const { lang = 'en', showLangSwitch = false } = Astro.props;
+const pathname = Astro.url.pathname;
+
+const isNemeton = pathname.startsWith('/games/nemeton');
+
+const DRUIDMATCH_LANGS = [
+  { code: 'en', label: 'English', href: '/games/druidmatch' },
+  { code: 'ga', label: 'Gaeilge', href: '/games/druidmatch/ga' },
+  { code: 'es', label: 'Español', href: '/games/druidmatch/es' },
+  { code: 'pt', label: 'Português', href: '/games/druidmatch/pt' },
+  { code: 'de', label: 'Deutsch', href: '/games/druidmatch/de' },
+  { code: 'fr', label: 'Français', href: '/games/druidmatch/fr' },
+  { code: 'it', label: 'Italiano', href: '/games/druidmatch/it' },
+  { code: 'pl', label: 'Polski', href: '/games/druidmatch/pl' },
+  { code: 'sk', label: 'Slovenčina', href: '/games/druidmatch/sk' },
+  { code: 'cs', label: 'Čeština', href: '/games/druidmatch/cs' },
+];
+
+const NEMETON_LANGS = [
+  { code: 'en', label: 'English', href: '/games/nemeton' },
+  { code: 'sk', label: 'Slovenčina', href: '/games/nemeton/sk' },
+];
+
+const langOptions = isNemeton ? NEMETON_LANGS : DRUIDMATCH_LANGS;
+const activeLang = langOptions.find((l) => l.code === lang) ?? langOptions[0];
+
+const items = [
+  { href: '/games', label: lang === 'sk' ? 'Hry' : 'Games', active: pathname === '/games' || pathname === '/games/' },
+  {
+    href: lang === 'en' ? '/games/druidmatch' : `/games/druidmatch/${lang}`,
+    label: 'DruidMatch',
+    active: pathname.startsWith('/games/druidmatch'),
+  },
+  {
+    href: lang === 'sk' ? '/games/nemeton/sk' : '/games/nemeton',
+    label: 'Nemeton',
+    active: isNemeton,
+  },
+  { href: '/', label: '← paulcreos.com', active: false },
+];
+---
+
+<nav class="atelier-nav games-nav" aria-label="Games navigation">
+  <span class="atelier-rule" aria-hidden="true"></span>
+  <div class="atelier-nav-inner">
+    <a class="atelier-brand" href="/games" aria-label="Paul Creos Games">
+      <img class="atelier-crest" src={crest} alt="" />
+      <img class="atelier-wordmark" src={wordmark} alt="" />
+      <span class="games-badge">Games</span>
+    </a>
+    <button
+      class="atelier-menu"
+      type="button"
+      aria-label="Menu"
+      aria-expanded="false"
+      aria-controls="games-nav-links"
+      hidden
+    >
+      <svg class="atelier-menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M3 6h18M3 12h18M3 18h18" />
+      </svg>
+    </button>
+    <div class="games-nav-right" id="games-nav-links">
+      <ul class="atelier-links">
+        {items.map((item) => (
+          <li>
+            <a href={item.href} aria-current={item.active ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      {showLangSwitch && (
+        <details class="games-lang-menu">
+          <summary class="games-lang-trigger" aria-label="Select language">
+            <img
+              class="lang-flag"
+              src={`/images/games/flags/flag_${activeLang.code}.png`}
+              alt=""
+              width="20"
+              height="14"
+            />
+            <span>{activeLang.code.toUpperCase()}</span>
+            <span class="lang-caret" aria-hidden="true">▾</span>
+          </summary>
+          <div class:list={['games-lang-panel', { 'two-col': langOptions.length > 2 }]}>
+            {langOptions.map((opt) => (
+              <a
+                href={opt.href}
+                class:list={['lang-option', { active: opt.code === activeLang.code }]}
+                aria-current={opt.code === activeLang.code ? 'page' : undefined}
+              >
+                <img
+                  class="lang-flag"
+                  src={`/images/games/flags/flag_${opt.code}.png`}
+                  alt=""
+                  width="20"
+                  height="14"
+                />
+                <span>{opt.label}</span>
+              </a>
+            ))}
+          </div>
+        </details>
+      )}
+    </div>
+  </div>
+  <span class="atelier-rule" aria-hidden="true"></span>
+</nav>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('.games-nav');
+  const toggle = nav?.querySelector<HTMLButtonElement>('.atelier-menu');
+  const right = nav?.querySelector<HTMLElement>('.games-nav-right');
+  if (nav && toggle && right) {
+    const mobile = window.matchMedia('(max-width: 47.99rem)');
+    const close = () => {
+      toggle.setAttribute('aria-expanded', 'false');
+      right.hidden = mobile.matches;
+    };
+    const sync = () => {
+      toggle.hidden = !mobile.matches;
+      close();
+    };
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.setAttribute('aria-expanded', String(open));
+      right.hidden = !open;
+    });
+    mobile.addEventListener('change', sync);
+    sync();
+  }
+
+  // Close language dropdown when clicking outside
+  document.addEventListener('click', (e) => {
+    const menu = document.querySelector<HTMLDetailsElement>('.games-lang-menu[open]');
+    if (menu && !menu.contains(e.target as Node)) {
+      menu.open = false;
+    }
+  });
+</script>
+
+<style>
+  .atelier-nav {
+    position: relative;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 2vw, 2.5rem);
+    min-height: 5.5rem;
+    background: #201e19;
+    color: #eee9df;
+  }
+  .atelier-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 0 1 76rem;
+    min-width: 0;
+    gap: 1.5rem;
+    padding-block: 0.85rem;
+  }
+  .atelier-rule {
+    position: relative;
+    flex: 1 1 1rem;
+    height: 1px;
+    background: rgb(195 160 111 / 0.6);
+  }
+  .atelier-rule::after {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: 3.5355px;
+    height: 3.5355px;
+    background: #d8b48e;
+    content: '';
+    transform: translateY(-50%) rotate(45deg);
+  }
+  .atelier-rule:last-child::after {
+    right: auto;
+    left: 0;
+  }
+  .atelier-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-shrink: 0;
+    min-height: 44px;
+    text-decoration: none;
+  }
+  .atelier-crest {
+    width: 1.98rem;
+    height: 1.98rem;
+    object-fit: contain;
+  }
+  .atelier-wordmark {
+    width: auto;
+    height: 1.98rem;
+    object-fit: contain;
+  }
+  .games-badge {
+    margin-left: 0.25rem;
+    padding: 0.18rem 0.55rem;
+    border: 1px solid rgb(216 180 142 / 0.45);
+    border-radius: 999px;
+    color: #d8b48e;
+    font: 500 0.7rem/1 var(--font-ui);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .games-nav-right {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .atelier-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+  .atelier-links li {
+    display: flex;
+    align-items: center;
+  }
+  .atelier-links li + li::before {
+    content: '';
+    width: 0.4rem;
+    height: 0.4rem;
+    margin-inline: clamp(0.5rem, 1.4vw, 1.25rem);
+    background: #d8b48e;
+    transform: rotate(45deg);
+  }
+  .atelier-links a {
+    display: flex;
+    align-items: center;
+    position: relative;
+    min-height: 44px;
+    padding: 0.5rem 0.2rem;
+    color: #d8b48e;
+    font: 400 0.9375rem/1.4 var(--font-ui);
+    text-decoration: none;
+  }
+  .atelier-links a::after {
+    content: '';
+    position: absolute;
+    inset: auto 0.2rem 0.35rem;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transition: transform 180ms ease;
+  }
+  .atelier-links a:hover::after,
+  .atelier-links a[aria-current='page']::after {
+    transform: scaleX(1);
+  }
+  .atelier-links a:hover,
+  .atelier-links a[aria-current='page'] {
+    color: #fff;
+  }
+
+  /* Flag language dropdown */
+  .games-lang-menu {
+    position: relative;
+  }
+  .games-lang-trigger {
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.36rem 0.72rem;
+    border: 1px solid rgb(216 180 142 / 0.42);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.03);
+    color: #f4e6c9;
+    font: 500 0.78rem/1 var(--font-ui);
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    user-select: none;
+    transition: border-color 160ms ease, background-color 160ms ease;
+  }
+  .games-lang-trigger::-webkit-details-marker {
+    display: none;
+  }
+  .games-lang-trigger:hover {
+    border-color: #d8b48e;
+    background: rgb(216 180 142 / 0.12);
+  }
+  .lang-flag {
+    width: 20px;
+    height: 14px;
+    border-radius: 2px;
+    object-fit: cover;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.35);
+    flex-shrink: 0;
+  }
+  .lang-caret {
+    font-size: 0.72rem;
+    color: #d8b48e;
+  }
+  .games-lang-panel {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.5rem);
+    z-index: 60;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.3rem;
+    min-width: 10.5rem;
+    padding: 0.55rem;
+    border-radius: 0.7rem;
+    border: 1px solid rgb(216 180 142 / 0.45);
+    background: #1b1814;
+    box-shadow: 0 16px 36px rgb(0 0 0 / 0.55);
+  }
+  .games-lang-panel.two-col {
+    grid-template-columns: repeat(2, minmax(8.5rem, 1fr));
+  }
+  .lang-option {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.45rem 0.6rem;
+    border-radius: 0.42rem;
+    color: #efe9dc;
+    font: 400 0.82rem/1.2 var(--font-ui);
+    text-decoration: none;
+    transition: background-color 140ms ease, color 140ms ease;
+  }
+  .lang-option:hover {
+    background: rgb(216 180 142 / 0.14);
+    color: #fff;
+  }
+  .lang-option.active {
+    background: rgb(216 180 142 / 0.22);
+    border: 1px solid rgb(216 180 142 / 0.45);
+    color: #f6ead2;
+    font-weight: 500;
+  }
+
+  .atelier-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid rgb(195 160 111 / 0.45);
+    background: transparent;
+    color: #eee9df;
+    cursor: pointer;
+  }
+  .atelier-menu-icon {
+    display: block;
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+  }
+  .atelier-menu[hidden],
+  .games-nav-right[hidden] {
+    display: none;
+  }
+  @media (max-width: 47.99rem) {
+    .atelier-nav {
+      min-height: 4.75rem;
+      padding-inline: clamp(1rem, 4vw, 1.5rem);
+    }
+    .atelier-rule {
+      display: none;
+    }
+    .atelier-nav-inner {
+      flex: 1;
+      flex-wrap: wrap;
+      gap: 0.65rem 1rem;
+      padding-block: 0.6rem;
+    }
+    .games-nav-right {
+      flex-basis: 100%;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding: 0.85rem;
+      border: 1px solid rgb(195 160 111 / 0.3);
+      background: #201e19;
+    }
+    .atelier-links {
+      flex-direction: column;
+      width: 100%;
+    }
+    .atelier-links li + li::before {
+      display: none;
+    }
+    .games-lang-panel {
+      position: static;
+      margin-top: 0.5rem;
+      box-shadow: none;
+    }
+  }
+</style>

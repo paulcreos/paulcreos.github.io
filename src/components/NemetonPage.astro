@@ -1,0 +1,679 @@
+---
+import GamesLayout from '../layouts/GamesLayout.astro';
+import CelticDivider from './CelticDivider.astro';
+import { NEMETON_COPY, NEMETON_LINKS, type GameLang } from '../data/nemeton';
+
+interface Props {
+  lang: GameLang;
+}
+
+const { lang } = Astro.props;
+const copy = NEMETON_COPY[lang];
+---
+
+<GamesLayout
+  title={copy.metaTitle}
+  description={copy.metaDescription}
+  lang={lang}
+  showLangSwitch={true}
+  ogImage="/images/games/osem-farieb-hmly/cover.jpg"
+>
+  <article class="steam-page">
+    <div class="steam-container">
+      <!-- Breadcrumb + Title -->
+      <nav class="steam-breadcrumb" aria-label="Breadcrumb">
+        <a href="/games">{copy.breadcrumbGames}</a>
+        <span aria-hidden="true">›</span>
+        <span>{copy.title}</span>
+      </nav>
+
+      <header class="steam-titlebar">
+        <div class="steam-title-group">
+          <img
+            class="steam-grey-logo"
+            src="/images/games/osem-farieb-hmly/logo-grey.png"
+            alt=""
+            width="52"
+            height="52"
+          />
+          <div>
+            <h1>{copy.title}</h1>
+            <p class="steam-subtitle">{copy.subtitle}</p>
+          </div>
+        </div>
+        <div class="steam-platforms" aria-label="Target platforms">
+          <span>Windows</span>
+          <span>macOS</span>
+          <span>Linux</span>
+          <span>Steam Deck</span>
+        </div>
+      </header>
+
+      <!-- Steam Top Hero: Left Media Showcase + Right Capsule & Glance -->
+      <section class="steam-hero" aria-label="Media and overview">
+        <div class="steam-media">
+          <a
+            id="steam-stage-link"
+            class="steam-stage"
+            data-fslightbox="nemeton-gallery"
+            href={copy.slides[0].src}
+          >
+            <img
+              id="steam-stage-img"
+              src={copy.slides[0].src}
+              alt={copy.slides[0].caption}
+            />
+          </a>
+          <p id="steam-stage-caption" class="steam-caption">{copy.slides[0].caption}</p>
+
+          <div class="steam-thumbs" role="tablist" aria-label="Screenshots">
+            {copy.slides.map((slide, idx) => (
+              <button
+                type="button"
+                class:list={['steam-thumb', { active: idx === 0 }]}
+                data-src={slide.src}
+                data-caption={slide.caption}
+                aria-selected={idx === 0 ? 'true' : 'false'}
+              >
+                <img src={slide.src} alt="" loading="lazy" />
+              </button>
+            ))}
+          </div>
+
+          <div class="sr-only" aria-hidden="true">
+            {copy.slides.slice(1).map((slide) => (
+              <a data-fslightbox="nemeton-gallery" href={slide.src}>{slide.caption}</a>
+            ))}
+          </div>
+        </div>
+
+        <aside class="steam-glance">
+          <div class="steam-capsule">
+            <img
+              src="/images/games/osem-farieb-hmly/cover.jpg"
+              alt={copy.title}
+            />
+          </div>
+
+          <p class="steam-short-desc">{copy.shortDesc}</p>
+
+          <dl class="steam-meta">
+            {copy.meta.map((row) => (
+              <div>
+                <dt>{row.label}</dt>
+                <dd>{row.value}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <div class="steam-tags-wrap">
+            <p class="steam-tags-label">{copy.tagsLabel}</p>
+            <div class="steam-tags">
+              {copy.tags.map((tag) => (
+                <span>{tag}</span>
+              ))}
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Steam Main Two-Column Body -->
+      <div class="steam-body">
+        <div class="steam-main">
+          <section class="steam-cta-box" aria-label="Availability">
+            <div class="steam-cta-copy">
+              <h2>{copy.ctaTitle}</h2>
+              <p>{copy.ctaBody}</p>
+            </div>
+            {NEMETON_LINKS.steamUrl ? (
+              <a class="steam-btn" href={NEMETON_LINKS.steamUrl} target="_blank" rel="noopener noreferrer">
+                {copy.ctaLive}
+              </a>
+            ) : (
+              <span class="steam-btn steam-btn-soon">{copy.ctaSoon}</span>
+            )}
+          </section>
+
+          <section class="steam-section">
+            <h2 class="steam-heading">{copy.aboutHeading}</h2>
+            <p class="steam-lead">{copy.aboutLead}</p>
+            {copy.aboutParagraphs.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </section>
+
+          <section class="steam-section">
+            <h2 class="steam-heading">{copy.whatHeading}</h2>
+            <div class="steam-loop-grid">
+              {copy.loop.map((item) => (
+                <div class="steam-loop-card">
+                  <h3>{item.title}</h3>
+                  <p>{item.body}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section class="steam-section">
+            <h2 class="steam-heading">{copy.wheelHeading}</h2>
+            <p class="steam-muted">{copy.wheelIntro}</p>
+            <ol class="steam-wheel">
+              {copy.festivals.map((f) => (
+                <li class="wheel-item">
+                  <span class="wheel-swatch" style={`background:${f.color}`} aria-hidden="true"></span>
+                  <div>
+                    <strong>{f.name}</strong>
+                    <span>{f.season}</span>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <section class="steam-section">
+            <h2 class="steam-heading">{copy.companionHeading}</h2>
+            <p>{copy.companionBody}</p>
+          </section>
+        </div>
+
+        <aside class="steam-sidebar">
+          <div class="side-card">
+            <h3>{copy.featuresHeading}</h3>
+            <ul class="side-features">
+              {copy.features.map((feat) => (
+                <li>{feat}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="side-card">
+            <h3>{copy.languagesHeading}</h3>
+            <p class="side-note">{copy.languagesNote}</p>
+            <table class="lang-table">
+              <thead>
+                <tr>
+                  <th>{copy.langColLanguage}</th>
+                  <th>{copy.langColText}</th>
+                  <th>{copy.langColAudio}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {copy.languages.map((language) => (
+                  <tr>
+                    <td>{language}</td>
+                    <td class="check">✓</td>
+                    <td class="dash">—</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="side-card">
+            <h3>{copy.sameWorldHeading}</h3>
+            <p class="side-note">{copy.sameWorldNote}</p>
+            <a class="side-link" href={copy.sameWorldHref}>{copy.sameWorldLink}</a>
+          </div>
+        </aside>
+      </div>
+
+      <div class="steam-bottom-divider"><CelticDivider /></div>
+    </div>
+  </article>
+</GamesLayout>
+
+<script>
+  const stageImg = document.getElementById('steam-stage-img') as HTMLImageElement | null;
+  const stageLink = document.getElementById('steam-stage-link') as HTMLAnchorElement | null;
+  const stageCaption = document.getElementById('steam-stage-caption');
+  const thumbs = document.querySelectorAll<HTMLButtonElement>('.steam-thumb');
+
+  if (stageImg && stageLink && stageCaption && thumbs.length > 0) {
+    thumbs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const src = btn.dataset.src || '';
+        const caption = btn.dataset.caption || '';
+        stageImg.src = src;
+        stageImg.alt = caption;
+        stageLink.href = src;
+        stageCaption.textContent = caption;
+        thumbs.forEach((t) => {
+          t.classList.toggle('active', t === btn);
+          t.setAttribute('aria-selected', String(t === btn));
+        });
+      });
+    });
+  }
+</script>
+
+<style>
+  .steam-page {
+    padding: clamp(1.5rem, 3.5vw, 2.75rem) 0 4rem;
+  }
+  .steam-container {
+    width: min(100% - 2rem, 72rem);
+    margin-inline: auto;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .steam-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.75rem;
+    color: rgb(239 233 220 / 0.58);
+    font: 400 0.8rem/1.3 var(--font-ui);
+  }
+  .steam-breadcrumb a {
+    color: #d8b48e;
+    text-decoration: none;
+  }
+  .steam-breadcrumb a:hover {
+    color: #fff;
+    text-decoration: underline;
+  }
+  .steam-titlebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.4rem;
+  }
+  .steam-title-group {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+  .steam-grey-logo {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    flex-shrink: 0;
+    filter: drop-shadow(0 4px 12px rgb(0 0 0 / 0.45));
+  }
+  .steam-titlebar h1 {
+    margin: 0;
+    color: #f6ead2;
+    font-size: clamp(1.55rem, 3vw, 2.15rem);
+    font-weight: 500;
+    line-height: 1.15;
+  }
+  .steam-subtitle {
+    margin: 0.25rem 0 0;
+    color: #b7c2c8;
+    font: 400 0.88rem/1.3 var(--font-ui);
+  }
+  .steam-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .steam-platforms span {
+    padding: 0.3rem 0.65rem;
+    border-radius: 0.35rem;
+    border: 1px solid rgb(216 180 142 / 0.24);
+    background: rgb(255 255 255 / 0.03);
+    color: rgb(239 233 220 / 0.82);
+    font: 400 0.74rem/1 var(--font-ui);
+  }
+
+  .steam-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 1.5rem;
+    padding: 1.2rem;
+    border-radius: 0.85rem;
+    border: 1px solid rgb(195 160 111 / 0.26);
+    background: linear-gradient(180deg, #25211d, #1c1916);
+    margin-bottom: 2rem;
+  }
+  .steam-stage {
+    display: block;
+    aspect-ratio: 16 / 9;
+    border-radius: 0.55rem;
+    overflow: hidden;
+    background: #12100e;
+    border: 1px solid rgb(216 180 142 / 0.2);
+  }
+  .steam-stage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .steam-caption {
+    margin: 0.6rem 0 0.8rem;
+    color: rgb(239 233 220 / 0.78);
+    font: 400 0.86rem/1.45 var(--font-ui);
+  }
+  .steam-thumbs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+  .steam-thumb {
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 0.35rem;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    background: #12100e;
+    cursor: pointer;
+    opacity: 0.65;
+    transition: opacity 160ms ease, border-color 160ms ease;
+  }
+  .steam-thumb:hover,
+  .steam-thumb.active {
+    opacity: 1;
+    border-color: #d8b48e;
+  }
+  .steam-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .steam-glance {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+  .steam-capsule {
+    aspect-ratio: 16 / 9;
+    border-radius: 0.45rem;
+    overflow: hidden;
+    border: 1px solid rgb(216 180 142 / 0.22);
+  }
+  .steam-capsule img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .steam-short-desc {
+    margin: 0;
+    color: rgb(239 233 220 / 0.88);
+    font: 400 0.9rem/1.55 var(--font-body);
+  }
+  .steam-meta {
+    margin: 0;
+    padding: 0.75rem 0;
+    border-top: 1px solid rgb(195 160 111 / 0.18);
+    border-bottom: 1px solid rgb(195 160 111 / 0.18);
+    display: grid;
+    gap: 0.38rem;
+  }
+  .steam-meta div {
+    display: grid;
+    grid-template-columns: 6.2rem minmax(0, 1fr);
+    gap: 0.5rem;
+    font: 400 0.8rem/1.4 var(--font-ui);
+  }
+  .steam-meta dt {
+    color: rgb(239 233 220 / 0.52);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.72rem;
+  }
+  .steam-meta dd {
+    margin: 0;
+    color: #efe9dc;
+  }
+  .steam-tags-label {
+    margin: 0 0 0.45rem;
+    color: rgb(239 233 220 / 0.54);
+    font: 500 0.72rem/1 var(--font-ui);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .steam-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .steam-tags span {
+    padding: 0.28rem 0.6rem;
+    border-radius: 0.3rem;
+    background: rgb(216 180 142 / 0.12);
+    border: 1px solid rgb(216 180 142 / 0.24);
+    color: #d8b48e;
+    font: 400 0.75rem/1.1 var(--font-ui);
+  }
+
+  .steam-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: start;
+  }
+  .steam-cta-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    padding: 1.25rem 1.4rem;
+    margin-bottom: 2rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgb(168 194 140 / 0.4);
+    background: linear-gradient(135deg, rgb(47 107 91 / 0.28), rgb(34 30 25 / 0.95));
+  }
+  .steam-cta-copy {
+    flex: 1 1 18rem;
+  }
+  .steam-cta-copy h2 {
+    margin: 0 0 0.3rem;
+    color: #f6ead2;
+    font-size: 1.18rem;
+    font-weight: 500;
+  }
+  .steam-cta-copy p {
+    margin: 0;
+    color: rgb(239 233 220 / 0.8);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+  .steam-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.72rem 1.3rem;
+    border-radius: 0.5rem;
+    background: #d8b48e;
+    color: #1c1813;
+    font: 600 0.88rem/1 var(--font-ui);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .steam-btn-soon {
+    background: rgb(216 180 142 / 0.14);
+    border: 1px solid rgb(216 180 142 / 0.42);
+    color: #f4e6c9;
+  }
+
+  .steam-section {
+    margin-bottom: 2.25rem;
+  }
+  .steam-heading {
+    margin: 0 0 0.85rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid rgb(195 160 111 / 0.28);
+    color: #d8b48e;
+    font: 500 0.84rem/1.2 var(--font-ui);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .steam-lead {
+    margin: 0 0 0.85rem;
+    color: #f6ead2;
+    font-size: 1.12rem;
+    font-style: italic;
+  }
+  .steam-section p {
+    color: rgb(239 233 220 / 0.86);
+    line-height: 1.72;
+  }
+  .steam-muted {
+    color: rgb(239 233 220 / 0.75);
+    margin-top: 0;
+  }
+
+  .steam-loop-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .steam-loop-card {
+    padding: 1.05rem 1.15rem;
+    border-radius: 0.65rem;
+    border: 1px solid rgb(195 160 111 / 0.22);
+    background: rgb(255 255 255 / 0.025);
+  }
+  .steam-loop-card h3 {
+    margin: 0 0 0.45rem;
+    color: #f4e6c9;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+  .steam-loop-card p {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.58;
+  }
+
+  .steam-wheel {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+  .wheel-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 0.7rem;
+    border-radius: 0.5rem;
+    border: 1px solid rgb(195 160 111 / 0.2);
+    background: rgb(255 255 255 / 0.025);
+  }
+  .wheel-swatch {
+    width: 14px;
+    height: 28px;
+    border-radius: 999px;
+    flex-shrink: 0;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18);
+  }
+  .wheel-item strong {
+    display: block;
+    color: #f4e6c9;
+    font: 500 0.82rem/1.2 var(--font-ui);
+  }
+  .wheel-item span {
+    display: block;
+    color: rgb(239 233 220 / 0.62);
+    font: 400 0.72rem/1.25 var(--font-ui);
+    margin-top: 0.12rem;
+  }
+
+  .steam-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+  .side-card {
+    padding: 1.15rem 1.2rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgb(195 160 111 / 0.24);
+    background: linear-gradient(180deg, #24201c, #1c1916);
+  }
+  .side-card h3 {
+    margin: 0 0 0.75rem;
+    color: #d8b48e;
+    font: 500 0.78rem/1 var(--font-ui);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .side-features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.45rem;
+  }
+  .side-features li {
+    padding: 0.45rem 0.65rem;
+    border-radius: 0.4rem;
+    background: rgb(255 255 255 / 0.03);
+    color: #efe9dc;
+    font: 400 0.84rem/1.35 var(--font-ui);
+  }
+  .side-note {
+    margin: 0 0 0.75rem;
+    color: rgb(239 233 220 / 0.72);
+    font: 400 0.82rem/1.45 var(--font-ui);
+  }
+  .lang-table {
+    width: 100%;
+    border-collapse: collapse;
+    font: 400 0.8rem/1.4 var(--font-ui);
+  }
+  .lang-table th,
+  .lang-table td {
+    padding: 0.35rem 0.25rem;
+    border-bottom: 1px solid rgb(195 160 111 / 0.14);
+    text-align: left;
+    color: rgb(239 233 220 / 0.84);
+  }
+  .lang-table th {
+    color: rgb(239 233 220 / 0.55);
+    font-weight: 500;
+    font-size: 0.72rem;
+  }
+  .lang-table .check {
+    color: #a8c28c;
+    text-align: center;
+  }
+  .lang-table .dash {
+    color: rgb(239 233 220 / 0.35);
+    text-align: center;
+  }
+  .side-link {
+    display: inline-flex;
+    align-items: center;
+    color: #d8b48e;
+    font: 500 0.88rem/1 var(--font-ui);
+    text-decoration: none;
+  }
+  .side-link:hover {
+    color: #fff;
+    text-decoration: underline;
+  }
+  .steam-bottom-divider {
+    margin-top: 2.5rem;
+  }
+
+  @media (max-width: 58rem) {
+    .steam-hero,
+    .steam-body {
+      grid-template-columns: 1fr;
+    }
+    .steam-wheel {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 38rem) {
+    .steam-loop-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

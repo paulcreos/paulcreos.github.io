@@ -89,6 +89,7 @@ const personSchema = {
     {chrome && <Navbar />}
     <slot />
     {chrome && <FollowThePath />}
+    <slot name="after-follow" />
     {chrome && <Footer />}
     {chrome && <BackToTop />}
 

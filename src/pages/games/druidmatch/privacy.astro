@@ -1,0 +1,115 @@
+---
+import GamesLayout from '../../../layouts/GamesLayout.astro';
+---
+
+<GamesLayout
+  title="DruidMatch — Privacy Policy"
+  description="Privacy Policy for the DruidMatch mobile game by Paul Creos."
+  lang="en"
+  showLangSwitch={false}
+>
+  <article class="privacy-page">
+    <div class="privacy-container">
+      <p class="privacy-back"><a href="/games/druidmatch">← Back to DruidMatch</a></p>
+      <h1>DruidMatch — Privacy Policy</h1>
+      <p class="privacy-updated">Last updated: December 2026</p>
+
+      <section>
+        <h2>1. Overview</h2>
+        <p>
+          DruidMatch is developed and published by Paul Creos. We respect your privacy and designed
+          DruidMatch to be played offline without accounts, advertising networks, or third-party tracking.
+        </p>
+      </section>
+
+      <section>
+        <h2>2. Data We Collect</h2>
+        <p>
+          <strong>We do not collect, transmit, or sell any personal data.</strong> DruidMatch contains no
+          analytics SDKs, no advertising SDKs, and no third-party trackers.
+        </p>
+      </section>
+
+      <section>
+        <h2>3. Local Storage & Backups</h2>
+        <p>
+          Your game progress, unlocked levels, stars, Book of Lore discoveries, and audio/language settings
+          are stored locally on your device. If your device has Android Auto Backup enabled, Google may
+          back up your local save files to your own Google account according to your system settings.
+        </p>
+      </section>
+
+      <section>
+        <h2>4. In-App Purchases</h2>
+        <p>
+          DruidMatch offers an optional one-time purchase to unlock World III (Awen). Purchases are processed
+          entirely by Google Play Billing. We do not receive or store your payment details.
+        </p>
+      </section>
+
+      <section>
+        <h2>5. Children’s Privacy</h2>
+        <p>
+          DruidMatch is suitable for all ages and does not knowingly collect personal information from
+          children or adults.
+        </p>
+      </section>
+
+      <section>
+        <h2>6. Contact</h2>
+        <p>
+          If you have any questions regarding this Privacy Policy, you can reach the developer via
+          <a href="https://paulcreos.com/about">paulcreos.com</a>.
+        </p>
+      </section>
+    </div>
+  </article>
+</GamesLayout>
+
+<style>
+  .privacy-page {
+    padding: clamp(2.5rem, 6vw, 4rem) 0 4.5rem;
+  }
+  .privacy-container {
+    width: min(100% - 2rem, 48rem);
+    margin-inline: auto;
+  }
+  .privacy-back {
+    margin: 0 0 1.25rem;
+    font: 400 0.88rem/1.4 var(--font-ui);
+  }
+  .privacy-back a {
+    color: #d8b48e;
+    text-decoration: none;
+  }
+  .privacy-back a:hover {
+    color: #fff;
+    text-decoration: underline;
+  }
+  .privacy-container h1 {
+    margin: 0;
+    color: #f4e6c9;
+  }
+  .privacy-updated {
+    margin: 0.4rem 0 2rem;
+    color: rgb(239 233 220 / 0.65);
+    font: 400 0.85rem/1.4 var(--font-ui);
+  }
+  .privacy-container section {
+    margin-bottom: 1.75rem;
+  }
+  .privacy-container h2 {
+    margin: 0 0 0.5rem;
+    color: #d8b48e;
+    font-size: 1.25rem;
+    font-weight: 500;
+  }
+  .privacy-container p {
+    margin: 0;
+    color: rgb(239 233 220 / 0.88);
+    line-height: 1.72;
+  }
+  .privacy-container a {
+    color: #d8b48e;
+  }
+</style>

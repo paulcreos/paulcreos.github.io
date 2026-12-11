@@ -1,0 +1,12 @@
+---
+import DruidMatchPage from '../../../components/DruidMatchPage.astro';
+import { DRUIDMATCH_NON_EN_LANGS, type GameLang } from '../../../data/druidmatch';
+
+export function getStaticPaths() {
+  return DRUIDMATCH_NON_EN_LANGS.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: GameLang };
+---
+
+<DruidMatchPage lang={lang} />

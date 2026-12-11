@@ -4,6 +4,7 @@ import WorkGrid from '../components/WorkGrid.astro';
 import WorkCategoryNav from '../components/WorkCategoryNav.astro';
 import DruidIntroduction from '../components/DruidIntro.astro';
 import LatestArticles from '../components/LatestArticles.astro';
+import HomeGamesTeaser from '../components/HomeGamesTeaser.astro';
 import LogoMark from '../components/LogoMark.astro';
 import SliderHero from '../components/SliderHero.astro';
 import ForestSpiritLayer from '../components/forest/ForestSpiritLayer.astro';
@@ -57,4 +58,5 @@ const pageMeta = SITE.underConstruction
 
     </main>
   )}
+  {!SITE.underConstruction && <HomeGamesTeaser slot="after-follow" />}
 </Layout>

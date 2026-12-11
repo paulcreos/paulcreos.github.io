@@ -1,0 +1,82 @@
+---
+import GamesNavbar from '../components/GamesNavbar.astro';
+import Footer from '../components/Footer.astro';
+import BackToTop from '../components/BackToTop.astro';
+import { SITE } from '../config/site';
+import '@fontsource/lora/400.css';
+import '@fontsource/lora/400-italic.css';
+import '@fontsource/lora/500.css';
+import '@fontsource/lora/600.css';
+import '@fontsource/lora/700.css';
+import '@fontsource/lexend-deca/400.css';
+import '@fontsource/lexend-deca/500.css';
+import '@fontsource/lexend-deca/600.css';
+import '@fontsource/lexend-deca/700.css';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  lang?: string;
+  showLangSwitch?: boolean;
+  ogImage?: string;
+}
+
+const {
+  title,
+  description,
+  lang = 'en',
+  showLangSwitch = false,
+  ogImage = '/images/games/druidmatch/ending_full.png',
+} = Astro.props;
+
+const pageTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
+const canonicalUrl = new URL(Astro.url.pathname, SITE.url);
+const socialImage = new URL(ogImage, SITE.url);
+---
+
+<!DOCTYPE html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#201e19" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={socialImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+  </head>
+  <body class="games-body">
+    <a class="skip-link" href="#main-content">{lang === 'sk' ? 'Prejsť na obsah' : 'Skip to content'}</a>
+    <GamesNavbar lang={lang} showLangSwitch={showLangSwitch} />
+    <main id="main-content" class="games-main">
+      <slot />
+    </main>
+    <Footer />
+    <BackToTop />
+    <script is:inline src="/js/fslightbox.js"></script>
+  </body>
+</html>
+
+<style is:global>
+  .games-body {
+    background: var(--works-grunge-background);
+    color: #efe9dc;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+  }
+  .games-main {
+    flex: 1;
+  }
+</style>

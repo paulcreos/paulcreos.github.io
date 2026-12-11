@@ -1,0 +1,682 @@
+---
+import GamesLayout from '../layouts/GamesLayout.astro';
+import CelticDivider from './CelticDivider.astro';
+import { DRUIDMATCH_COPY, DRUIDMATCH_LINKS, type GameLang } from '../data/druidmatch';
+
+interface Props {
+  lang: GameLang;
+}
+
+const { lang } = Astro.props;
+const c = DRUIDMATCH_COPY[lang];
+const hasPlayLink = Boolean(DRUIDMATCH_LINKS.googlePlayUrl);
+const hasTrailer = Boolean(DRUIDMATCH_LINKS.youtubeTrailerId);
+---
+
+<GamesLayout title={c.metaTitle} description={c.metaDescription} lang={lang} showLangSwitch={true}>
+  <article class="dm-page">
+    <!-- Google Play–style App Header -->
+    <section class="dm-hero">
+      <div class="dm-container">
+        <div class="dm-header-grid">
+          <img
+            class="dm-app-icon"
+            src="/images/games/druidmatch/app_icon.png"
+            alt="DruidMatch app icon"
+            width="148"
+            height="148"
+          />
+          <div class="dm-header-info">
+            <img
+              class="dm-wordmark"
+              src="/images/games/druidmatch/druidmatch_wordmark.png"
+              alt="DruidMatch"
+            />
+            <p class="dm-subtitle">{c.subtitle}</p>
+            <p class="dm-developer">
+              <span>{c.developer}</span>
+              <span class="dm-dot" aria-hidden="true">·</span>
+              <span>Android</span>
+            </p>
+            <ul class="dm-tags" aria-label="Game tags">
+              {c.tags.map((tag) => (
+                <li>{tag}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <!-- Google Play–style Stats Bar + CTA -->
+        <div class="dm-action-bar">
+          <div class="dm-stats">
+            {c.stats.map((stat) => (
+              <div class="dm-stat">
+                <strong>{stat.value}</strong>
+                <span>{stat.label}</span>
+              </div>
+            ))}
+          </div>
+          <div class="dm-cta-wrap">
+            {hasPlayLink ? (
+              <a class="dm-cta-btn" href={DRUIDMATCH_LINKS.googlePlayUrl} target="_blank" rel="noopener noreferrer">
+                {c.ctaPrimary}
+              </a>
+            ) : (
+              <span class="dm-cta-btn dm-cta-soon" aria-disabled="true">
+                {c.ctaComingSoon}
+              </span>
+            )}
+            <p class="dm-cta-hint">{c.ctaHint}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Horizontal Screenshot / Artwork Strip (Google Play style) -->
+    <section class="dm-section">
+      <div class="dm-container">
+        <div class="dm-section-head">
+          <h2>{c.galleryTitle}</h2>
+          <p class="dm-muted">{c.galleryNote}</p>
+        </div>
+        <div class="dm-gallery-strip">
+          {c.gallery.map((item) => (
+            <a class="dm-shot" data-fslightbox="druidmatch-gallery" href={item.src} data-caption={item.caption}>
+              <img src={item.src} alt={item.caption} loading="lazy" />
+              <span>{item.caption}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Trailer Slot (YouTube embed ready) -->
+    <section class="dm-section">
+      <div class="dm-container">
+        <div class="dm-section-head">
+          <h2>{c.trailerTitle}</h2>
+        </div>
+        {hasTrailer ? (
+          <div class="dm-video-frame">
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${DRUIDMATCH_LINKS.youtubeTrailerId}`}
+              title="DruidMatch Gameplay Trailer"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+        ) : (
+          <div class="dm-video-placeholder">
+            <img src="/images/games/druidmatch/ending_full.png" alt="" aria-hidden="true" />
+            <div class="dm-video-overlay">
+              <span class="dm-play-badge" aria-hidden="true">▶</span>
+              <p>{c.trailerPlaceholder}</p>
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+
+    <div class="dm-divider-wrap"><CelticDivider /></div>
+
+    <!-- About + Calm Promise -->
+    <section class="dm-section">
+      <div class="dm-container dm-two-col">
+        <div class="dm-about">
+          <h2>{c.aboutTitle}</h2>
+          <p class="dm-lead">{c.aboutLead}</p>
+          {c.aboutParagraphs.map((para) => (
+            <p>{para}</p>
+          ))}
+        </div>
+        <aside class="dm-pillars-card">
+          <h3>{c.pillarsTitle}</h3>
+          <ul class="dm-pillars">
+            {c.pillars.map((pillar) => (
+              <li>
+                <strong>{pillar.title}</strong>
+                <p>{pillar.body}</p>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Three Worlds -->
+    <section class="dm-section">
+      <div class="dm-container">
+        <div class="dm-section-head">
+          <h2>{c.worldsTitle}</h2>
+        </div>
+        <div class="dm-worlds-grid">
+          {c.worlds.map((world) => (
+            <div class="dm-world-card">
+              <div class="dm-world-thumb">
+                <img src={world.image} alt={`${world.name} — ${world.subtitle}`} loading="lazy" />
+                <span class="dm-world-access">{world.access}</span>
+              </div>
+              <div class="dm-world-body">
+                <h3>{world.name}</h3>
+                <p class="dm-world-sub">{world.subtitle}</p>
+                <p>{world.description}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Game Modes + Additional Info + Data Safety (Google Play style) -->
+    <section class="dm-section">
+      <div class="dm-container dm-two-col">
+        <div>
+          <h2>{c.modesTitle}</h2>
+          <div class="dm-modes-stack">
+            {c.modes.map((mode) => (
+              <div class="dm-panel">
+                <div class="dm-mode-head">
+                  <h3>{mode.name}</h3>
+                  <span class="dm-mode-tag">{mode.tag}</span>
+                </div>
+                <p>{mode.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div>
+          <h2>{c.detailsTitle}</h2>
+          <dl class="dm-panel dm-details-list">
+            {c.details.map((row) => (
+              <div class="dm-detail-row">
+                <dt>{row.label}</dt>
+                <dd>{row.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Data Safety / Privacy -->
+    <section class="dm-section dm-privacy-section">
+      <div class="dm-container">
+        <div class="dm-panel dm-privacy-box">
+          <div>
+            <h2>{c.privacyTitle}</h2>
+            <p>{c.privacySummary}</p>
+          </div>
+          <a class="dm-privacy-link" href="/games/druidmatch/privacy">{c.privacyLinkLabel}</a>
+        </div>
+      </div>
+    </section>
+  </article>
+</GamesLayout>
+
+<style>
+  .dm-page {
+    padding-bottom: 4rem;
+  }
+  .dm-container {
+    width: min(100% - 2rem, 70rem);
+    margin-inline: auto;
+  }
+  .dm-hero {
+    padding: clamp(2.5rem, 6vw, 4.5rem) 0 2rem;
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 0%, rgb(64 89 62 / 0.35), transparent 72%),
+      linear-gradient(180deg, rgb(20 26 21 / 0.72), transparent);
+    border-bottom: 1px solid rgb(216 180 142 / 0.16);
+  }
+  .dm-header-grid {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.25rem, 3vw, 2.25rem);
+    flex-wrap: wrap;
+  }
+  .dm-app-icon {
+    width: clamp(6rem, 16vw, 9.25rem);
+    height: clamp(6rem, 16vw, 9.25rem);
+    border-radius: 1.75rem;
+    border: 1px solid rgb(216 180 142 / 0.35);
+    box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 0.45);
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+  .dm-header-info {
+    flex: 1 1 18rem;
+    min-width: 0;
+  }
+  .dm-wordmark {
+    height: clamp(2.4rem, 5.5vw, 3.6rem);
+    width: auto;
+    margin-bottom: 0.4rem;
+  }
+  .dm-subtitle {
+    margin: 0;
+    color: #f3ede1;
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+  }
+  .dm-developer {
+    margin: 0.35rem 0 0.85rem;
+    color: #d8b48e;
+    font: 500 0.9rem/1.4 var(--font-ui);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .dm-dot {
+    opacity: 0.5;
+  }
+  .dm-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+  .dm-tags li {
+    padding: 0.25rem 0.7rem;
+    border: 1px solid rgb(216 180 142 / 0.28);
+    border-radius: 999px;
+    background: rgb(32 42 34 / 0.65);
+    color: #e4dccb;
+    font: 400 0.78rem/1.2 var(--font-ui);
+  }
+  .dm-action-bar {
+    margin-top: 2rem;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid rgb(216 180 142 / 0.22);
+    border-radius: 1rem;
+    background: rgb(25 32 27 / 0.82);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .dm-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(5.5rem, 1fr));
+    gap: 1rem;
+    flex: 1 1 24rem;
+  }
+  .dm-stat {
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid rgb(216 180 142 / 0.16);
+    padding-right: 0.75rem;
+  }
+  .dm-stat:last-child {
+    border-right: none;
+  }
+  .dm-stat strong {
+    color: #f6e7c8;
+    font: 600 1.45rem/1.15 var(--font-ui);
+  }
+  .dm-stat span {
+    margin-top: 0.2rem;
+    color: rgb(239 233 220 / 0.74);
+    font: 400 0.78rem/1.3 var(--font-ui);
+  }
+  .dm-cta-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.45rem;
+  }
+  .dm-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0.75rem 1.75rem;
+    border-radius: 0.65rem;
+    border: 1px solid #8fbc7a;
+    background: linear-gradient(180deg, #4b6e44, #345131);
+    color: #fffaf0;
+    font: 500 0.95rem/1 var(--font-ui);
+    text-decoration: none;
+    box-shadow: 0 0.4rem 1.25rem rgb(0 0 0 / 0.35);
+  }
+  .dm-cta-btn:hover {
+    text-decoration: none;
+    filter: brightness(1.08);
+  }
+  .dm-cta-soon {
+    border-color: rgb(216 180 142 / 0.55);
+    background: linear-gradient(180deg, #3c4d39, #2b3829);
+    cursor: default;
+  }
+  .dm-cta-hint {
+    margin: 0;
+    color: rgb(239 233 220 / 0.7);
+    font: 400 0.76rem/1.35 var(--font-ui);
+    text-align: right;
+  }
+  .dm-section {
+    padding: clamp(2rem, 4.5vw, 3.25rem) 0;
+  }
+  .dm-section h2 {
+    margin: 0 0 0.5rem;
+    color: #f4e6c9;
+    font-size: var(--type-heading-2);
+    font-weight: 500;
+  }
+  .dm-section-head {
+    margin-bottom: 1.25rem;
+  }
+  .dm-muted {
+    margin: 0;
+    color: rgb(239 233 220 / 0.68);
+    font: 400 0.88rem/1.5 var(--font-ui);
+  }
+  .dm-gallery-strip {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    padding-bottom: 0.75rem;
+    scroll-snap-type: x proximity;
+  }
+  .dm-shot {
+    flex: 0 0 clamp(12.5rem, 24vw, 15.5rem);
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    border-radius: 0.9rem;
+    overflow: hidden;
+    border: 1px solid rgb(216 180 142 / 0.25);
+    background: #1b221c;
+    text-decoration: none;
+    transition: transform 180ms ease, border-color 180ms ease;
+  }
+  .dm-shot:hover {
+    transform: translateY(-3px);
+    border-color: rgb(216 180 142 / 0.6);
+    text-decoration: none;
+  }
+  .dm-shot img {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+  }
+  .dm-shot span {
+    padding: 0.65rem 0.75rem;
+    color: #e7decb;
+    font: 400 0.8rem/1.35 var(--font-ui);
+  }
+  .dm-video-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: 1rem;
+    overflow: hidden;
+    border: 1px solid rgb(216 180 142 / 0.28);
+    background: #121713;
+  }
+  .dm-video-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .dm-video-placeholder {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    max-height: 26rem;
+    width: 100%;
+    border-radius: 1rem;
+    overflow: hidden;
+    border: 1px solid rgb(216 180 142 / 0.25);
+    background: #141915;
+  }
+  .dm-video-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+    opacity: 0.42;
+  }
+  .dm-video-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+    padding: 1.5rem;
+    text-align: center;
+    background: radial-gradient(circle, rgb(18 24 19 / 0.45), rgb(14 18 15 / 0.78));
+  }
+  .dm-play-badge {
+    width: 4rem;
+    height: 4rem;
+    border-radius: 999px;
+    border: 1px solid rgb(216 180 142 / 0.65);
+    background: rgb(32 42 34 / 0.85);
+    color: #f4e6c9;
+    display: grid;
+    place-items: center;
+    font-size: 1.3rem;
+    padding-left: 0.2rem;
+  }
+  .dm-video-overlay p {
+    margin: 0;
+    max-width: 30rem;
+    color: #efe9dc;
+    font: 400 0.95rem/1.55 var(--font-ui);
+  }
+  .dm-divider-wrap {
+    width: min(100% - 2rem, 36rem);
+    margin: 0.5rem auto;
+  }
+  .dm-two-col {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    align-items: start;
+  }
+  .dm-lead {
+    margin: 0.25rem 0 1rem;
+    color: #d8b48e;
+    font-size: 1.18rem;
+    font-style: italic;
+  }
+  .dm-about p {
+    color: rgb(239 233 220 / 0.88);
+    line-height: 1.72;
+  }
+  .dm-pillars-card,
+  .dm-panel {
+    padding: 1.5rem;
+    border-radius: 1rem;
+    border: 1px solid rgb(216 180 142 / 0.22);
+    background: rgb(26 33 27 / 0.82);
+  }
+  .dm-pillars-card h3 {
+    margin: 0 0 1rem;
+    color: #f4e6c9;
+    font-size: 1.2rem;
+    font-weight: 500;
+  }
+  .dm-pillars {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .dm-pillars strong {
+    color: #d8b48e;
+    font: 500 0.95rem/1.4 var(--font-ui);
+  }
+  .dm-pillars p {
+    margin: 0.25rem 0 0;
+    color: rgb(239 233 220 / 0.82);
+    font-size: 0.94rem;
+  }
+  .dm-worlds-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .dm-world-card {
+    border-radius: 1rem;
+    overflow: hidden;
+    border: 1px solid rgb(216 180 142 / 0.24);
+    background: rgb(25 32 27 / 0.88);
+    display: flex;
+    flex-direction: column;
+  }
+  .dm-world-thumb {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+  }
+  .dm-world-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+  .dm-world-access {
+    position: absolute;
+    bottom: 0.65rem;
+    left: 0.65rem;
+    padding: 0.22rem 0.6rem;
+    border-radius: 999px;
+    background: rgb(18 22 18 / 0.86);
+    border: 1px solid rgb(216 180 142 / 0.4);
+    color: #f2dfb9;
+    font: 500 0.72rem/1.2 var(--font-ui);
+  }
+  .dm-world-body {
+    padding: 1.15rem 1.25rem 1.35rem;
+  }
+  .dm-world-body h3 {
+    margin: 0;
+    color: #f4e6c9;
+    font-size: 1.3rem;
+    font-weight: 500;
+  }
+  .dm-world-sub {
+    margin: 0.15rem 0 0.65rem;
+    color: #d8b48e;
+    font: 400 0.85rem/1.3 var(--font-ui);
+  }
+  .dm-world-body p:last-child {
+    margin: 0;
+    color: rgb(239 233 220 / 0.84);
+    font-size: 0.94rem;
+  }
+  .dm-modes-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .dm-mode-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+  }
+  .dm-mode-head h3 {
+    margin: 0;
+    color: #f4e6c9;
+    font-size: 1.2rem;
+    font-weight: 500;
+  }
+  .dm-mode-tag {
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid rgb(216 180 142 / 0.35);
+    color: #d8b48e;
+    font: 400 0.75rem/1.2 var(--font-ui);
+  }
+  .dm-panel p {
+    margin: 0;
+    color: rgb(239 233 220 / 0.84);
+  }
+  .dm-details-list {
+    margin: 1rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+  .dm-detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgb(216 180 142 / 0.14);
+  }
+  .dm-detail-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .dm-detail-row dt {
+    color: #d8b48e;
+    font: 500 0.84rem/1.4 var(--font-ui);
+    flex-shrink: 0;
+  }
+  .dm-detail-row dd {
+    margin: 0;
+    color: #efe9dc;
+    font: 400 0.88rem/1.4 var(--font-ui);
+    text-align: right;
+  }
+  .dm-privacy-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .dm-privacy-box h2 {
+    font-size: 1.35rem;
+  }
+  .dm-privacy-box p {
+    max-width: 44rem;
+  }
+  .dm-privacy-link {
+    color: #d8b48e;
+    font: 500 0.9rem/1.3 var(--font-ui);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .dm-privacy-link:hover {
+    color: #fff;
+    text-decoration: underline;
+  }
+  @media (max-width: 56rem) {
+    .dm-two-col,
+    .dm-worlds-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .dm-cta-wrap {
+      align-items: flex-start;
+    }
+    .dm-cta-hint {
+      text-align: left;
+    }
+  }
+  @media (max-width: 36rem) {
+    .dm-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .dm-stat {
+      border-right: none;
+      padding-right: 0;
+    }
+    .dm-detail-row {
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    .dm-detail-row dd {
+      text-align: left;
+    }
+  }
+</style>
