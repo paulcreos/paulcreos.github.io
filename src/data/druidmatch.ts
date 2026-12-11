@@ -16,7 +16,7 @@ export const DRUIDMATCH_LINKS = {
   /** Replace with the live Google Play Store URL once published. */
   googlePlayUrl: '',
   /** Replace with the YouTube embed ID (e.g. "dQw4w9WgXcQ") once the gameplay trailer is uploaded. */
-  youtubeTrailerId: '',
+  youtubeTrailerId: '8iTc47zV2tA',
   /** Replace with the YouTube soundtrack video/playlist URL once published. */
   youtubeSoundtrackUrl: '',
 };
