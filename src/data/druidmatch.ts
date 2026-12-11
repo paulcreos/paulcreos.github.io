@@ -106,7 +106,7 @@ export const DRUIDMATCH_COPY: Record<GameLang, DruidMatchCopy> = {
     trailerTitle: 'Gameplay Trailer',
     trailerPlaceholder: 'Gameplay trailer and original Celtic soundtrack showcase coming soon on YouTube.',
     aboutTitle: 'About this game',
-    aboutLead: 'At your own pace. The grove will wait.',
+    aboutLead: 'A calm Celtic puzzle game to unwind and relax.',
     aboutParagraphs: [
       'Swap leaves, berries, herbs, feathers, and carved ogham stones to gather what the land needs. Across three Celtic worlds, you restore neglected springs, clear moss-grown root bridges, break through frost and double barriers, and reawaken ancient stone circles — without ads, countdown timers, or energy bars.',
       'Match four symbols to weave row and column runes, combine five to spark a rainbow burst, and pause or resume any board whenever you like. After every level, woodland animals and Celtic beings thank you for your help and unlock new pages in your Book of Lore.',
@@ -177,7 +177,7 @@ export const DRUIDMATCH_COPY: Record<GameLang, DruidMatchCopy> = {
     trailerTitle: 'Físeán Imeartha',
     trailerPlaceholder: 'Físeán imeartha agus fuaimrian Ceilteach bunaidh ag teacht go luath ar YouTube.',
     aboutTitle: 'Faoi an gcluiche seo',
-    aboutLead: 'Ar do luas féin. Fanfaidh an garrán.',
+    aboutLead: 'Cluiche puzal Ceilteach ciúin le do scíth a ligean.',
     aboutParagraphs: [
       'Malartaigh duilleoga, caora, luibheanna, cleití agus clocha oghaim chun an méid a theastaíonn ón talamh a bhailiú. Thar trí dhomhan Ceilteach, athchóiríonn tú toibreacha, glanann tú droichid fréamhacha agus briseann tú trí sioc agus bacainní dúbailte — gan fógraí, gan amadóirí agus gan fuinneamh.',
       'Meaitseáil ceithre shiombail chun rún a fhí, comhcheangail cúig cinn le haghaidh splanc bogha báistí, agus cuir an cluiche ar sos ag am ar bith. Tar éis gach leibhéil, gabhann ainmhithe coille agus créatúir Cheilteacha buíochas leat agus díghlasálann siad leathanaigh nua i Leabhar an Eolais.',
@@ -248,7 +248,7 @@ export const DRUIDMATCH_COPY: Record<GameLang, DruidMatchCopy> = {
     trailerTitle: 'Tráiler de juego',
     trailerPlaceholder: 'Tráiler de juego y banda sonora celta original próximamente en YouTube.',
     aboutTitle: 'Acerca de este juego',
-    aboutLead: 'A tu propio ritmo. El bosque esperará.',
+    aboutLead: 'Un tranquilo juego celta de puzles para desconectar y relajarse.',
     aboutParagraphs: [
       'Intercambia hojas, bayas, hierbas, plumas y piedras ogham para reunir lo que la tierra necesita. A lo largo de tres mundos celtas restauras manantiales olvidados, despejas puentes de raíces, rompes escarcha y barreras dobles y despiertas círculos de piedra — sin anuncios, sin cronómetros y sin energía.',
       'Combina cuatro símbolos para crear runas de fila o columna, une cinco para desatar un destello arcoíris y pausa cualquier partida cuando quieras. Tras cada nivel, animales del bosque y seres celtas te dan las gracias y desbloquean nuevas páginas en tu Libro del Saber.',
@@ -319,7 +319,7 @@ export const DRUIDMATCH_COPY: Record<GameLang, DruidMatchCopy> = {
     trailerTitle: 'Trailer de jogabilidade',
     trailerPlaceholder: 'Trailer de jogabilidade e trilha sonora celta original em breve no YouTube.',
     aboutTitle: 'Sobre este jogo',
-    aboutLead: 'No seu ritmo. O bosque vai esperar.',
+    aboutLead: 'Um jogo celta tranquilo de quebra-cabeças para descansar e relaxar.',
     aboutParagraphs: [
       'Troque folhas, frutos silvestres, ervas, penas e pedras ogham para reunir o que a terra precisa. Em três mundos celtas, você restaura nascentes esquecidas, limpa pontes de raízes, quebra gelo e barreiras duplas e desperta círculos de pedra — sem anúncios, sem cronômetros e sem barra de energia.',
       'Combine quatro símbolos para criar runas de linha ou coluna, una cinco para liberar um clarão arco-íris e pause quando quiser. Após cada nível, animais da floresta e seres celtas agradecem sua ajuda e desbloqueiam novas páginas no Livro do Saber.',
@@ -390,7 +390,7 @@ export const DRUIDMATCH_COPY: Record<GameLang, DruidMatchCopy> = {
     trailerTitle: 'Gameplay-Trailer',
     trailerPlaceholder: 'Gameplay-Trailer und keltischer Original-Soundtrack erscheinen bald auf YouTube.',
     aboutTitle: 'Über dieses Spiel',
-    aboutLead: 'In deinem eigenen Tempo. Der Hain wartet.',
+    aboutLead: 'Ein ruhiges keltisches Puzzlespiel zum Abschalten und Entspannen.',
     aboutParagraphs: [
       'Tausche Blätter, Beeren, Kräuter, Federn und Ogham-Steine, um zu sammeln, was das Land braucht. In drei keltischen Welten erneuerst du vergessene Quellen, befreist alte Wurzelbrücken, durchbrichst Frost und doppelte Barrieren und erweckst Steinkreise — ganz ohne Werbung, Zeitdruck oder Energiebalken.',
       'Verbinde vier Symbole zu Reihen- oder Spaltenrunen, kombiniere fünf für einen Regenbogenfunken und pausiere jederzeit. Nach jedem Level danken dir Waldtiere und keltische Wesen und schalten neue Seiten im Buch des Wissens frei.',
@@ -461,7 +461,7 @@ export const DRUIDMATCH_COPY: Record<GameLang, DruidMatchCopy> = {
     trailerTitle: 'Bande-annonce',
     trailerPlaceholder: 'Bande-annonce de gameplay et bande originale celtique bientôt sur YouTube.',
     aboutTitle: 'À propos de ce jeu',
-    aboutLead: 'À votre rythme. Le bosquet attendra.',
+    aboutLead: 'Un jeu de puzzle celtique apaisant pour se détendre et souffler.',
     aboutParagraphs: [
       'Échangez feuilles, baies, herbes, plumes et pierres ogham pour rassembler ce dont la terre a besoin. À travers trois mondes celtiques, restaurez des sources oubliées, dégagez des ponts de racines, brisez le givre et les doubles barrières et réveillez les cercles de pierres — sans publicité, sans compte à rebours ni jauge d’énergie.',
       'Associez quatre symboles pour tisser des runes de ligne ou de colonne, combinez-en cinq pour déclencher une étincelle arc-en-ciel et faites pause quand vous voulez. Après chaque niveau, animaux et êtres celtiques vous remercient et enrichissent votre Livre du Savoir.',
@@ -532,7 +532,7 @@ export const DRUIDMATCH_COPY: Record<GameLang, DruidMatchCopy> = {
     trailerTitle: 'Trailer di gioco',
     trailerPlaceholder: 'Trailer di gioco e colonna sonora celtica originale in arrivo su YouTube.',
     aboutTitle: 'Informazioni sul gioco',
-    aboutLead: 'Al tuo ritmo. Il bosco aspetterà.',
+    aboutLead: 'Un tranquillo gioco puzzle celtico per staccare e rilassarsi.',
     aboutParagraphs: [
       'Scambia foglie, bacche, erbe, piume e pietre ogham per raccogliere ciò di cui la terra ha bisogno. In tre mondi celtici ripristini sorgenti dimenticate, liberi ponti di radici, spezzi brina e doppie barriere e risvegli antichi cerchi di pietre — senza pubblicità, senza timer e senza energia.',
       'Abbina quattro simboli per creare rune di riga o colonna, uniscine cinque per un bagliore arcobaleno e metti in pausa quando vuoi. Dopo ogni livello, animali del bosco e creature celtiche ti ringraziano e sbloccano nuove pagine nel Libro della Sapienza.',
@@ -603,7 +603,7 @@ export const DRUIDMATCH_COPY: Record<GameLang, DruidMatchCopy> = {
     trailerTitle: 'Zwiastun rozgrywki',
     trailerPlaceholder: 'Zwiastun rozgrywki oraz oryginalna celtycka ścieżka dźwiękowa wkrótce na YouTube.',
     aboutTitle: 'O tej grze',
-    aboutLead: 'We własnym tempie. Gaj poczeka.',
+    aboutLead: 'Spokojna celtycka gra logiczna na odpoczynek i relaks.',
     aboutParagraphs: [
       'Zamieniaj liście, jagody, zioła, pióra i kamienie ogamiczne, aby zebrać to, czego potrzebuje ziemia. W trzech celtyckich światach odnawiasz zapomniane źródła, oczyszczasz mosty z korzeni, kruszysz szron i podwójne blokady oraz budzisz kamienne kręgi — bez reklam, bez odliczania czasu i bez pasków energii.',
       'Połącz cztery symbole, by utkać runy wiersza lub kolumny, połącz pięć, by wywołać tęczowy rozbłysk, i przerwij grę w dowolnej chwili. Po każdym poziomie leśne zwierzęta i celtyckie istoty dziękują ci za pomoc i otwierają nowe strony w Księdze Wiedzy.',
@@ -674,7 +674,7 @@ export const DRUIDMATCH_COPY: Record<GameLang, DruidMatchCopy> = {
     trailerTitle: 'Ukážka z hrania',
     trailerPlaceholder: 'Video z hrania aj originálny keltský soundtrack pripravujeme na YouTube.',
     aboutTitle: 'O hre',
-    aboutLead: 'Vlastným tempom. Háj počká.',
+    aboutLead: 'Pokojná keltská hra na oddych a uvoľnenie.',
     aboutParagraphs: [
       'Vymieňaj listy, lesné plody, bylinky, pierka a ogamové kamene a zbieraj to, čo krajina potrebuje. V troch keltských svetoch obnovuješ zanedbané pramene, čistíš machom obrastené koreňové mosty, prerážaš mráz aj dvojité blokády a prebúdzaš kamenné kruhy — bez reklám, odpočítavania či čakania na energiu.',
       'Spojením štyroch symbolov vytvoríš riadkovú či stĺpcovú runu, spojením piatich dúhovú iskru a hru môžeš kedykoľvek prerušiť. Po každom leveli sa ti poďakuje lesné zviera alebo keltská bytosť a odomkne sa v tvojej Knihe poznania.',
@@ -745,7 +745,7 @@ export const DRUIDMATCH_COPY: Record<GameLang, DruidMatchCopy> = {
     trailerTitle: 'Ukázka ze hry',
     trailerPlaceholder: 'Video ze hry i originální keltský soundtrack připravujeme na YouTube.',
     aboutTitle: 'O hře',
-    aboutLead: 'Vlastním tempem. Háj počká.',
+    aboutLead: 'Pokojná keltská hra na odpočinek a uvolnění.',
     aboutParagraphs: [
       'Vyměňuj listy, lesní plody, bylinky, pírka a ogamové kameny a sbírej to, co krajina potřebuje. Ve třech keltských světech obnovuješ zanedbané prameny, čistíš mechem zarostlé kořenové mosty, prorážíš mráz i dvojité blokády a probouzíš kamenné kruhy — bez reklam, bez odpočtu a bez energie.',
       'Spojením čtyř symbolů vytvoříš řádkovou či sloupcovou runu, spojením pěti duhovou jiskru a hru můžeš kdykoli přerušit. Po každém levelu ti poděkuje lesní zvíře nebo keltská bytost a odemkne se v tvé Knize poznání.',
