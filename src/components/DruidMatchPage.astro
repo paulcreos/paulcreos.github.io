@@ -11,6 +11,20 @@ const { lang } = Astro.props;
 const c = DRUIDMATCH_COPY[lang];
 const hasPlayLink = Boolean(DRUIDMATCH_LINKS.googlePlayUrl);
 const hasTrailer = Boolean(DRUIDMATCH_LINKS.youtubeTrailerId);
+const hasSoundtrack = Boolean(DRUIDMATCH_LINKS.youtubeSoundtrackUrl);
+
+const SOUNDTRACK_CTA: Record<GameLang, string> = {
+  en: 'Listen to the Original Celtic Soundtrack (12 tracks) on YouTube →',
+  ga: 'Éist leis an bhFuaimrian Ceilteach Bunaidh (12 rian) ar YouTube →',
+  es: 'Escuchar la banda sonora celta original (12 pistas) en YouTube →',
+  pt: 'Ouvir a trilha sonora celta original (12 faixas) no YouTube →',
+  de: 'Original-Soundtrack (12 keltische Stücke) auf YouTube anhören →',
+  fr: 'Écouter la bande originale celtique (12 pistes) sur YouTube →',
+  it: 'Ascolta la colonna sonora celtica originale (12 brani) su YouTube →',
+  pl: 'Posłuchaj oryginalnej celtyckiej ścieżki dźwiękowej (12 utworów) na YouTube →',
+  sk: 'Vypočuť si originálny keltský soundtrack (12 skladieb) na YouTube →',
+  cs: 'Poslechnout si originální keltský soundtrack (12 skladeb) na YouTube →',
+};
 ---
 
 <GamesLayout title={c.metaTitle} description={c.metaDescription} lang={lang} showLangSwitch={true}>
@@ -112,6 +126,19 @@ const hasTrailer = Boolean(DRUIDMATCH_LINKS.youtubeTrailerId);
               <span class="dm-play-badge" aria-hidden="true">▶</span>
               <p>{c.trailerPlaceholder}</p>
             </div>
+          </div>
+        )}
+        {hasSoundtrack && (
+          <div class="dm-soundtrack-bar">
+            <a
+              class="dm-soundtrack-btn"
+              href={DRUIDMATCH_LINKS.youtubeSoundtrackUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span aria-hidden="true">♪</span>
+              <span>{SOUNDTRACK_CTA[lang]}</span>
+            </a>
           </div>
         )}
       </div>
@@ -418,6 +445,30 @@ const hasTrailer = Boolean(DRUIDMATCH_LINKS.youtubeTrailerId);
     width: 100%;
     height: 100%;
     border: 0;
+  }
+  .dm-soundtrack-bar {
+    margin-top: 1.1rem;
+    display: flex;
+    justify-content: flex-start;
+  }
+  .dm-soundtrack-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem 1.25rem;
+    border-radius: 999px;
+    border: 1px solid rgb(216 180 142 / 0.45);
+    background: rgb(25 32 27 / 0.88);
+    color: #f4e6c9;
+    font: 500 0.88rem/1.3 var(--font-ui);
+    text-decoration: none;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  }
+  .dm-soundtrack-btn:hover {
+    background: rgb(216 180 142 / 0.16);
+    border-color: #d8b48e;
+    color: #fff;
+    text-decoration: none;
   }
   .dm-video-placeholder {
     position: relative;

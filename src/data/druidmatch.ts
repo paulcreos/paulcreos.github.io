@@ -18,7 +18,7 @@ export const DRUIDMATCH_LINKS = {
   /** Replace with the YouTube embed ID (e.g. "dQw4w9WgXcQ") once the gameplay trailer is uploaded. */
   youtubeTrailerId: '8iTc47zV2tA',
   /** Replace with the YouTube soundtrack video/playlist URL once published. */
-  youtubeSoundtrackUrl: '',
+  youtubeSoundtrackUrl: 'https://www.youtube.com/watch?v=CvDPt6CgPXM',
 };
 
 export interface DruidMatchCopy {
