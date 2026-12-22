@@ -113,7 +113,11 @@ A box leaves my workshop and goes along a path I cannot foresee, to someone I ma
 
 That is what IMHAIN stands for. I cannot promise that every road will be right, only that none should be chosen carelessly.
 
-*May you always find your centre,*  
-*may every path remain open to you,*  
-*and whatever path you choose,*  
-*may you walk it with pure intention.*
+<blockquote class="parchment-blessing parchment-blessing--sealed">
+  <p>
+    <em>May you always find your centre,</em><br />
+    <em>may every path remain open to you,</em><br />
+    <em>and whatever path you choose,</em><br />
+    <em>may you walk it with pure intention.</em>
+  </p>
+</blockquote>

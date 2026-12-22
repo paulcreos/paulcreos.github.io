@@ -75,7 +75,13 @@ The Wolf Guardian roundels grew from this interpretation. They are not reproduct
 ## Conclusion: The Guardian at Your Boundary
 
 
-The wolf is one of those beings that cannot be fully domesticated. In Irish tradition we find it as a real predator, a son of the land, a companion of the hunter, the shape of a goddess, an image of transformation, a cursed human, a hostage under treaty and a shepherd of the flock. Its meaning cannot be closed into a single word, and that is exactly why it stays alive. This is the wolf I carve. Not an emblem of aggression, and not a domesticated image of loyalty. A presence at the boundary. Watchful. Wild. Still. Somewhere between the known path and the wild country beyond it, two paths eventually cross. The path of the wood, and the path of the person who will keep it. And the guardian takes its place. May the wolf at your boundary know what should be welcomed, what should pass, and what must go no further.
+The wolf is one of those beings that cannot be fully domesticated. In Irish tradition we find it as a real predator, a son of the land, a companion of the hunter, the shape of a goddess, an image of transformation, a cursed human, a hostage under treaty and a shepherd of the flock. Its meaning cannot be closed into a single word, and that is exactly why it stays alive. This is the wolf I carve. Not an emblem of aggression, and not a domesticated image of loyalty. A presence at the boundary. Watchful. Wild. Still. Somewhere between the known path and the wild country beyond it, two paths eventually cross. The path of the wood, and the path of the person who will keep it. And the guardian takes its place.
+
+<blockquote class="parchment-blessing parchment-blessing--sealed">
+  <p>
+    <em>May the wolf at your boundary know what should be welcomed, what should pass, and what must go no further.</em>
+  </p>
+</blockquote>
 
 
 ## Sources and Further Reading

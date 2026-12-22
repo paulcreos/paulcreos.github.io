@@ -28,8 +28,6 @@ The wider meaning of the wolf as a creature of wilderness, transformation, and u
 
 ## Strength under responsibility
 
-Birch gives the piece a warm, responsive surface. The raised carving catches the light against the darker ground, making the fur, teeth, chain, and knotwork legible from a distance while preserving the marks of the hand up close. The round format turns the wolf’s gaze into a direct encounter: meeting the guardian at the boundary of its territory.
+Birch gives the piece a warm, responsive surface. The raised carving catches the light against the darker ground, making the fur, teeth, chain, and knotwork legible from a distance while preserving the marks of the hand up close. The round format turns the wolf’s gaze into a direct encounter: meeting the guardian at the boundary of its territory. The roundel belongs to a private collection.
 
-Wolf Warden II brings an immediate and grounded presence to the space it occupies. It remains watchful, marking the boundary with calm authority.
-
-The roundel belongs to a private collection.
+<p class="parchment-blessing">Wolf Warden II brings an immediate and grounded presence to the space it occupies. It remains watchful, marking the boundary with calm authority.</p>

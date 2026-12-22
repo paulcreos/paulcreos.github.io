@@ -44,8 +44,6 @@ The Celtic knotwork border establishes an unbroken frame around the owl, anchori
 
 Wood brings another layer of time to the image. The tree carries its history in grain, rings, knots, and changes in density, all of which remain integral to the finished piece.
 
-The darker surface allows the raised carving to emerge with shifting light. Details reveal themselves gradually through contrast, mirroring the owl's observant character.
+The darker surface allows the raised carving to emerge with shifting light. Details reveal themselves gradually through contrast, mirroring the owl's observant character. The roundel belongs to a private collection.
 
-Owl Sentinel I is suited to a study, an entrance, or a personal space of reflection—serving as a calm, watchful presence attuned to silence.
-
-The roundel belongs to a private collection.
+<p class="parchment-blessing">Owl Sentinel I is suited to a study, an entrance, or a personal space of reflection—serving as a calm, watchful presence attuned to silence.</p>

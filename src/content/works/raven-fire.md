@@ -34,6 +34,6 @@ The raven’s place in Celtic tradition as a witness, messenger, and creature of
 
 The contrast between the pale carving and the red field gives this roundel an energetic character. The raven carries an alert, living presence: a keeper of inner warmth, focus, and the courage to meet transformation directly.
 
-Ash gives the raised forms a living texture. Feather marks, claws, the triskele, and the knotwork catch the light across the surface, moving naturally with shifting daylight.
+Ash gives the raised forms a living texture. Feather marks, claws, the triskele, and the knotwork catch the light across the surface, moving naturally with shifting daylight. The roundel belongs to a private collection.
 
-The roundel belongs to a private collection. Placed near a hearth, an entrance, or a dedicated workspace, it anchors the room with quiet warmth and vitality.
+<p class="parchment-blessing">Placed near a hearth, an entrance, or a dedicated workspace, Raven Fire anchors the room with quiet warmth and vitality.</p>

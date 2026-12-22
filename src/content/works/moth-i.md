@@ -34,8 +34,6 @@ The wider symbolism of the moth in Celtic and Druidic tradition is explored in [
 
 The pale raised carving stands against the darker ground, allowing the wings to appear gradually as light shifts across the surface. Interlaced details lend the moth subtle movement: the natural form remains recognisable, framed by knotwork that speaks of quiet transformation.
 
-Wood gives the image its physical depth. Grain, tool marks, and variations in the birch surface remain visible around the delicate wings and central triskele.
+Wood gives the image its physical depth. Grain, tool marks, and variations in the birch surface remain visible around the delicate wings and central triskele. The roundel belongs to a private collection.
 
-Moth I is suited to a quiet room or reading space, where natural ambient light reveals the detail of the relief throughout the day.
-
-The roundel belongs to a private collection.
+<p class="parchment-blessing">Moth I is suited to a quiet room or reading space, where natural ambient light reveals the detail of the relief throughout the day.</p>

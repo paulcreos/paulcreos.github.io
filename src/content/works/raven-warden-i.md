@@ -36,6 +36,6 @@ The wider meaning of the raven as a bird of battle, prophecy, memory, and protec
 
 ## A guardian of memory
 
-Carved as a modern talisman, the composition draws on Celtic lore while establishing its own distinct voice. The raven embodies vigilance and quiet intellect, its outstretched wings sheltering the turning triskele within the carved circle of protection. The surrounding inscription completes that role: guarding the space within and establishing an unequivocal boundary.
+Carved as a modern talisman, the composition draws on Celtic lore while establishing its own distinct voice. The raven embodies vigilance and quiet intellect, its outstretched wings sheltering the turning triskele within the carved circle of protection. The surrounding inscription completes that role: guarding the space within and establishing an unequivocal boundary. The roundel belongs to a private collection.
 
-The roundel belongs to a private collection. Installed on a quiet wall, it anchors the space with a deliberate sense of focus, boundary, and grounded presence.
+<p class="parchment-blessing">Installed on a quiet wall, Raven Warden I anchors the space with a deliberate sense of focus, boundary, and grounded presence.</p>

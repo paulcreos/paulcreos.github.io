@@ -38,4 +38,4 @@ The wolf embodies vigilance, instinct, and readiness. Its expression is direct a
 
 The circular knotwork creates an unbroken boundary around the wolf, balanced by the turning movement of the triskele and the triangular pendant below. The chain represents an oath or accepted responsibility—a bond to the territory and the home it is placed to guard.
 
-Wolf Warden I stands at the threshold, grounded in instinct and dedicated to the protection of its space. Placed near an entrance or study, it brings a protective and deliberate presence to the home.
+<p class="parchment-blessing">Wolf Warden I stands at the threshold, grounded in instinct and dedicated to the protection of its space. Placed near an entrance or study, it brings a protective and deliberate presence to the home.</p>

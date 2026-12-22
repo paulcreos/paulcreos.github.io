@@ -36,8 +36,6 @@ The surrounding knotwork is more than a frame. Its continuous lines suggest an u
 
 The central bird is carved as a presence that observes before it acts. Its wings create a protective span, sheltering the open triskele that turns through its three arms as a mark of continuous movement and return.
 
-The birch surface keeps the work close to the character of the material. Grain, tool marks, and the contrast between the lighter relief and darker ground reveal the image naturally in the wood. The circular form gives the raven a quiet authority, suited to a wall, an entrance, or a personal place of reflection.
+The birch surface keeps the work close to the character of the material. Grain, tool marks, and the contrast between the lighter relief and darker ground reveal the image naturally in the wood. The circular form gives the raven a quiet authority, suited to a wall, an entrance, or a personal place of reflection. The roundel belongs to a private collection.
 
-The piece brings ancient Celtic motifs into conversation with the natural grain and weight of seasoned birch. It finds its full meaning in the quiet space it is chosen to inhabit.
-
-The roundel belongs to a private collection.
+<p class="parchment-blessing">The piece brings ancient Celtic motifs into conversation with the natural grain and weight of seasoned birch. It finds its full meaning in the quiet space it is chosen to inhabit.</p>

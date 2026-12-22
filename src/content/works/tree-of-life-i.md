@@ -34,8 +34,6 @@ The wider symbolism of trees in Celtic landscapes, stories, sacred groves, kings
 
 The tree does not leave the earth in order to reach the sky. Its height is made possible by its roots, and its crown remains connected to the trunk that carries the weight of both. In this sense, the roundel becomes an image of balance: ancestry and possibility, darkness and light, stillness and continual growth.
 
-Birch gives the relief a warm, tactile surface. The grain moves beneath the carving, while the lighter raised forms catch the light against the darker ground. Tool marks and natural wood texture keep the finished piece directly tied to the making process.
+Birch gives the relief a warm, tactile surface. The grain moves beneath the carving, while the lighter raised forms catch the light against the darker ground. Tool marks and natural wood texture keep the finished piece directly tied to the making process. The roundel belongs to a private collection.
 
-Tree of Life I anchors a space with a sense of continuity, balance, and quiet renewal. Displayed near an entrance or in a room of reflection, it brings the enduring presence of the forest into the home.
-
-The roundel belongs to a private collection.
+<p class="parchment-blessing">Tree of Life I anchors a space with a sense of continuity, balance, and quiet renewal. Displayed near an entrance or in a room of reflection, it brings the enduring presence of the forest into the home.</p>
